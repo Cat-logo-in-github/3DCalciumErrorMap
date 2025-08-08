@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Calcium Concentration Surface - Scientific Visualization</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>3D Calcium Concentration Surface</h1>
+            <p class="header__subtitle">Scientific visualization with discrete error classification and labeled coordinate axes</p>
+        </header>
+        
+        <div class="main-layout">
+            <div class="controls-panel">
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Surface Controls</h3>
+                        <div class="form-group">
+                            <label class="form-label" for="heightScale">Z-Axis Scale</label>
+                            <input type="range" id="heightScale" class="form-control" min="0.1" max="3" step="0.1" value="1">
+                            <span id="heightScaleValue">1.0</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="surfaceTransparency">Surface Opacity</label>
+                            <input type="range" id="surfaceTransparency" class="form-control" min="10" max="100" step="5" value="85">
+                            <span id="surfaceTransparencyValue">85%</span>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="showWireframe"> Wireframe Mode
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="showOriginalPoints" checked> Data Points
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="showAxes" checked> Coordinate Axes
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="showGrid" checked> Reference Grid
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="autoRotate"> Auto Rotation
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Lighting</h3>
+                        <div class="form-group">
+                            <label class="form-label" for="ambientLight">Ambient Light</label>
+                            <input type="range" id="ambientLight" class="form-control" min="20" max="80" step="5" value="40">
+                            <span id="ambientLightValue">40%</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="directionalLight">Directional Light</label>
+                            <input type="range" id="directionalLight" class="form-control" min="30" max="100" step="5" value="60">
+                            <span id="directionalLightValue">60%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Error Classification</h3>
+                        <div class="legend-discrete">
+                            <div class="legend-discrete__title">Percentage Error (%)</div>
+                            <div class="legend-discrete__items" id="legendItems">
+                                <!-- Legend items will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Coordinate System</h3>
+                        <div class="coordinate-info">
+                            <div class="axis-info">
+                                <h4>X-axis (Easting, m)</h4>
+                                <p>623,229 → 624,021</p>
+                            </div>
+                            <div class="axis-info">
+                                <h4>Y-axis (Northing, m)</h4>
+                                <p>2,940,826 → 2,942,089</p>
+                            </div>
+                            <div class="axis-info">
+                                <h4>Z-axis (Ca, mg/L)</h4>
+                                <p>1,220 → 4,676</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Dataset Info</h3>
+                        <div id="surfaceInfo" class="data-info">
+                            <p><strong>Grid Resolution:</strong> <span id="gridResolution">50×50</span></p>
+                            <p><strong>Sample Points:</strong> <span id="totalPoints">-</span></p>
+                            <p><strong>Surface Area:</strong> <span id="surfaceArea">-</span></p>
+                            <p><strong>Interpolation:</strong> <span>IDW (Power=2)</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <div id="p5-container"></div>
+                <div class="canvas-instructions">
+                    <p>🖱️ Drag to orbit • 🖱️ Scroll to zoom • Professional scientific visualization with discrete error classification</p>
+                </div>
+                <div class="loading-overlay" id="loadingOverlay">
+                    <div class="loading-text">Generating scientific surface</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
